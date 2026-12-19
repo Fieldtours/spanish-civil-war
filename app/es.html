@@ -1551,7 +1551,7 @@ if(p.indexOf('/spanish-civil-war')!==0)p='/spanish-civil-war'+p;
 var app=false;try{app=navigator.standalone===true||['standalone','fullscreen','minimal-ui'].some(function(m){return matchMedia('(display-mode: '+m+')').matches})}catch(e){}
 var dv=d+(app?'-app':''),B='https://yltrecaajqaioduovlio.supabase.co/rest/v1/rpc/',H={'apikey':'sb_publishable_m7a_N2Q1OHS0zqcu4QDHXg_2iA6ZIBd','Content-Type':'application/json'};
 function send(f,o){try{fetch(B+f,{method:'POST',keepalive:true,headers:H,body:JSON.stringify(o)}).catch(function(){})}catch(e){}}
-send('record_visit',{p_path:p,p_ref:document.referrer||null,p_device:dv});
+send('record_visit',{p_path:p,p_ref:(function(){var m=/[?&]utm_source=([a-z0-9-]+(?:\.[a-z0-9-]+)+)(?:&|$)/i.exec(location.search);return document.referrer||(m?'https://'+m[1]:null)})(),p_device:dv});
 /* someone added the guide to their home screen (Android and computers report this; iPhones do not) */
 addEventListener('appinstalled',function(){send('record_event',{p_kind:'install',p_path:p,p_device:d})});
 /* someone tapped one of the guide's own PDFs */
