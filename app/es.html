@@ -2101,39 +2101,29 @@ place();
 <style>
 .dzfb{box-sizing:border-box;margin:28px 0 20px;padding:20px 18px;background:#fffdf6;color:#1f1d17;border:2px solid #2f3419;border-radius:12px;text-align:center;font-family:inherit;font-size:17px;line-height:1.45}
 .dzfb *{box-sizing:border-box}
-.dzfb .fq{display:block;margin:0 0 14px;font-family:var(--disp,inherit);font-size:25px;font-weight:700;line-height:1.15;color:#1f1d17}
-.dzfb p{margin:0 0 12px;color:#3a3629;font-size:16px}
+.dzfb .fq{outline:0;display:block;margin:0 0 14px;font-family:var(--disp,inherit);font-size:25px;font-weight:700;line-height:1.15;color:#1f1d17}
 .dzfb .fb2{display:flex;gap:12px;justify-content:center}
 .dzfb button{font:inherit;font-size:18px;font-weight:700;min-height:52px;min-width:120px;padding:10px 22px;border:2px solid #2f3419;border-radius:10px;background:#2f3419;color:#fff;cursor:pointer}
 .dzfb button.alt{background:transparent;color:#2f3419}
 .dzfb button:disabled{opacity:.55;cursor:default}
-.dzfb button:focus-visible,.dzfb textarea:focus-visible,.dzfb input:focus-visible{outline:3px solid #a3261e;outline-offset:2px}
-.dzfb form{max-width:520px;margin:0 auto;text-align:left}
-.dzfb label{display:block;margin:0 0 12px;font-size:16px;font-weight:700;color:#1f1d17}
-.dzfb textarea,.dzfb input{display:block;width:100%;margin-top:5px;padding:11px;font:inherit;font-weight:400;font-size:17px;color:#1f1d17;background:#fff;border:1px solid #77725f;border-radius:8px}
-.dzfb textarea{min-height:104px;resize:vertical}
-.dzfb form p{font-size:14px}
+.dzfb button:focus-visible{outline:3px solid #a3261e;outline-offset:2px}
 .dzfb .msg{margin:12px 0 0;min-height:0;font-weight:700;color:#8f2119}
 .dzfb .msg:empty{display:none}
-.dzfb .trap{position:absolute!important;left:-9999px!important;width:1px;height:1px;overflow:hidden}
 @media (prefers-color-scheme:dark){.rd .dzfb{background:var(--surface);color:var(--ink);border-color:var(--line2)}
-.rd .dzfb .fq,.rd .dzfb label{color:var(--ink)}.rd .dzfb p{color:var(--ink2)}.rd .dzfb .msg{color:var(--red2)}
-.rd .dzfb button,.rd .dzfb button.alt{background:transparent;color:var(--olive2);border-color:var(--olive2)}
-.rd .dzfb textarea,.rd .dzfb input{background:var(--bg);color:var(--ink);border-color:var(--faint)}}
+.rd .dzfb .fq{color:var(--ink)}.rd .dzfb .msg{color:var(--red2)}
+.rd .dzfb button,.rd .dzfb button.alt{background:transparent;color:var(--olive2);border-color:var(--olive2)}}
 @media print{.dzfb{display:none}}
 </style>
 <script>
-/* "Was this guide useful?" Yes/No, with an optional note. Robots are kept out four ways: nothing is on the page until
-   the script runs, a pass is only asked for after a real touch/click/key, the pass must be 2 seconds old and works
-   once, and there is a hidden box that only robots fill in. The rules are enforced in the database (feedback_* functions). */
+/* "Was this guide useful?" Yes/No. Robots are kept out three ways: nothing is on the page until
+   the script runs, a pass is only asked for after a real touch/click/key, and the pass must be 2 seconds old and works
+   once. The rules are enforced in the database (feedback_* functions). */
 (function(){
 var ES=/^es/i.test(document.documentElement.lang||''),HOME=!document.getElementById('p-home');
 var T=ES?{q:'¿Te ha resultado útil esta guía?',y:'Sí',n:'No',ty:'¡Gracias! Nos alegra saberlo.',tn:'Gracias por decírnoslo.',
- c:'¿Qué añadirías o cambiarías?',e:'Tu correo, solo si quieres respuesta',p:'Opcional. Solo usamos tu correo para responderte.',s:'Enviar',done:'Mensaje recibido. ¡Muchas gracias!',
- off:'Parece que no hay conexión. Inténtalo de nuevo cuando tengas señal.',err:'No se ha podido enviar. Inténtalo de nuevo.',link:'Quita los enlaces del mensaje, por favor.',mail:'Revisa la dirección de correo, por favor.',empty:'Escribe unas palabras antes de enviar.'}
+ off:'Parece que no hay conexión. Inténtalo de nuevo cuando tengas señal.',err:'No se ha podido enviar. Inténtalo de nuevo.'}
 :{q:HOME?'Is DZ Charlie useful to you?':'Was this guide useful?',y:'Yes',n:'No',ty:'Thank you! Good to know.',tn:'Thank you for telling us.',
- c:'What would you add or change?',e:'Your email, only if you’d like a reply',p:'Optional. We only use your email to reply to you.',s:'Send',done:'Message received. Thank you very much!',
- off:'You seem to be offline. Please try again when you have a signal.',err:'That didn’t go through. Please try again.',link:'Please take the web links out of your message.',mail:'Please check the email address.',empty:'Please write a few words first.'};
+ off:'You seem to be offline. Please try again when you have a signal.',err:'That didn’t go through. Please try again.'};
 var BASE='https://yltrecaajqaioduovlio.supabase.co/rest/v1/rpc/',KEY='sb_publishable_m7a_N2Q1OHS0zqcu4QDHXg_2iA6ZIBd';
 var host=location.hostname,path=location.pathname;
 if(!/(^|\.)dzcharlie\.com$|\.netlify\.app$/.test(host)&&!window.__dzfbTest)return;
@@ -2161,16 +2151,8 @@ function busy(b,on){b.querySelectorAll('button').forEach(function(x){x.disabled=
 function fail(b){busy(b,false);say(b,navigator.onLine===false?T.off:T.err)}
 function vote(b,yes){busy(b,true);say(b,'');var tk;
   getPass().then(function(t){tk=t;return aged(passAt)}).then(function(){return call('feedback_vote',{p_ticket:tk,p_useful:yes,p_trap:''})})
-  .then(function(ok){if(!ok){pass=null;throw new Error('no')}boxes.forEach(function(o){if(o!==b)o.remove()});note(b,yes,tk,Date.now())}).catch(function(){fail(b)})}
-function note(b,yes,tk,at){
-  b.innerHTML='<span class="fq" role="status" tabindex="-1"></span><form novalidate><label><span></span><textarea maxlength="2000"></textarea></label><label><span></span><input type="email" autocomplete="email" maxlength="200"></label><div class="trap" aria-hidden="true"><input type="text" tabindex="-1" autocomplete="off" name="website"></div><p></p><button type="submit"></button></form><p class="msg" role="status"></p>';
-  b.querySelector('.fq').textContent=yes?T.ty:T.tn;var s=b.querySelectorAll('label span');s[0].textContent=T.c;s[1].textContent=T.e;
-  b.querySelector('form p').textContent=T.p;b.querySelector('button').textContent=T.s;b.querySelector('.fq').focus({preventScroll:true});
-  b.querySelector('form').addEventListener('submit',function(e){e.preventDefault();var c=b.querySelector('textarea').value.trim();
-    if(c.length<2){say(b,T.empty);return}busy(b,true);say(b,'');
-    aged(at).then(function(){return call('feedback_note',{p_ticket:tk,p_comment:c,p_email:b.querySelector('input[type=email]').value,p_trap:b.querySelector('.trap input').value})})
-    .then(function(r){if(r==='ok'){b.innerHTML='<span class="fq" role="status" style="margin:0"></span>';b.querySelector('.fq').textContent=T.done;return}
-      busy(b,false);say(b,{link:T.link,email:T.mail,empty:T.empty}[r]||T.err)}).catch(function(){fail(b)})})}
+  .then(function(ok){if(!ok){pass=null;throw new Error('no')}boxes.forEach(function(o){if(o!==b)o.remove()});thanks(b,yes)}).catch(function(){fail(b)})}
+function thanks(b,yes){b.innerHTML='<span class="fq" role="status" tabindex="-1" style="margin:0"></span>';var q=b.querySelector('.fq');q.textContent=yes?T.ty:T.tn;q.focus({preventScroll:true})}
 function mount(){
   var hosts=HOME?[document.getElementById('feedback')]:['p-home','p-more'].map(function(i){var p=document.getElementById(i);return p&&(p.querySelector(':scope > .pg')||p)});
   hosts.forEach(function(h){if(h)h.appendChild(make())});
